@@ -12,10 +12,6 @@ statemachine class WMH_EntityDisplacer {
   }
 
   public function push(entity: CEntity) {
-    if (!entity) {
-      return;
-    }
-
     this.entities.PushBack(entity);
 
     if (this.GetCurrentStateName() != 'Processing') {
@@ -69,10 +65,11 @@ state Processing in WMH_EntityDisplacer {
 
   entry function Processing_main() {
     while (parent.entities.Size() > 0) {
-      var entity: CEntity = parent.entities[0];
+      var entity: CEntity = parent.entities.PopBack();
 
-      parent.displaceOnGround(entity);
-      parent.entities.Erase(0);
+      if (entity) {
+        parent.displaceOnGround(entity);
+      }
 
       SleepOneFrame();
     }
