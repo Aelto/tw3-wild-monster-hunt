@@ -26,8 +26,8 @@ statemachine class WMH_EntityDisplacer {
 
     found_ground = theGame.GetWorld().NavigationComputeZ(
       position,
-      position.Z - 10.0,
-      position.Z + 10.0,
+      position.Z - 2.5,
+      position.Z + 2.5,
       ground_z
     );
 
